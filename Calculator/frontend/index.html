@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=JetBrains+Mono:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════ SPLASH ══════════ -->
+<div id="splash">
+  <canvas id="particleCanvas"></canvas>
+  <div class="splash-glow"></div>
+  <div class="splash-ring"></div>
+  <div class="splash-ring splash-ring-2"></div>
+  <div class="splash-title">CALCULATOR</div>
+  <div class="splash-sub">Scientific Edition</div>
+  <div class="splash-loader"><div class="splash-loader-fill"></div></div>
+  <div class="splash-tap">TAP TO CONTINUE</div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+
+  <!-- DISPLAY -->
+  <div class="display-area">
+    <div class="expr" id="expr"></div>
+    <div class="typing-preview" id="typingPreview"></div>
+    <div class="number" id="numDisp">0</div>
+  </div>
+  <div class="divider-line"></div>
+
+  <!-- KEYPAD -->
+  <div class="keypad">
+
+    <!-- STANDARD PAD -->
+    <div class="std-pad" id="stdPad">
+      <div class="row">
+        <button class="btn btn-fn" ontouchstart="ripp(this,event)" onclick="clearAll()">AC</button>
+        <button class="btn btn-fn" ontouchstart="ripp(this,event)" onclick="toggleSign()">+/−</button>
+        <button class="btn btn-fn" ontouchstart="ripp(this,event)" onclick="percent()">%</button>
+        <button class="btn btn-op" ontouchstart="ripp(this,event)" onclick="setOp('/')">÷</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('7')">7</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('8')">8</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('9')">9</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('*')">×</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('4')">4</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('5')">5</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('6')">6</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('-')">−</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('1')">1</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('2')">2</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('3')">3</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('+')">+</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num btn-wide" ontouchstart="ripp(this,event)" onclick="appendNum('0')">0</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendDot()">.</button>
+        <button class="btn btn-eq"  ontouchstart="ripp(this,event)" onclick="calculate()">＝</button>
+      </div>
+    </div>
+
+    <!-- SCIENTIFIC PAD -->
+    <div class="sci-pad" id="sciPad">
+      <div class="row">
+        <button class="btn btn-deg" id="degBtn" ontouchstart="ripp(this,event)" onclick="toggleDeg()">DEG</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="insertConst('pi')">π</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="insertConst('e')">e</button>
+        <button class="btn btn-fn"  ontouchstart="ripp(this,event)" onclick="clearAll()">AC</button>
+        <button class="btn btn-eq"  ontouchstart="ripp(this,event)" onclick="calculate()">＝</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('sin')">sin</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('cos')">cos</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('tan')">tan</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('log')">log</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('ln')">ln</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('asin')">sin⁻¹</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('acos')">cos⁻¹</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('atan')">tan⁻¹</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('sqrt')">√x</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('cbrt')">∛x</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('sq')">x²</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('cube')">x³</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('inv')">1/x</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('abs')">|x|</button>
+        <button class="btn btn-sci" ontouchstart="ripp(this,event)" onclick="sciFunc('fact')">x!</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('7')">7</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('8')">8</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('9')">9</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('/')">÷</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('*')">×</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('4')">4</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('5')">5</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('6')">6</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('-')">−</button>
+        <button class="btn btn-op"  ontouchstart="ripp(this,event)" onclick="setOp('+')">+</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('1')">1</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('2')">2</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('3')">3</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendNum('0')">0</button>
+        <button class="btn btn-num" ontouchstart="ripp(this,event)" onclick="appendDot()">.</button>
+      </div>
+    </div>
+
+  </div><!-- keypad -->
+
+  <!-- ARROW TOGGLE -->
+  <div class="arrow-wrap">
+    <button class="arrow-btn" onclick="toggleSci()" id="arrowBtn">
+      <div class="arrow-icon" id="arrowIcon">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="arrow-label" id="arrowLabel">Scientific</div>
+    </button>
+  </div>
+
+</div><!-- app -->
+
+<script src="script.js"></script>
+</body>
+</html>
